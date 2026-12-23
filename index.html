@@ -97,6 +97,39 @@ dialog[open]{animation:panel-in .28s cubic-bezier(.22,.7,.25,1) both}
 dialog[open]::backdrop{animation:backdrop-in .22s ease-out both}
 .custom-options{animation:item-in .16s ease-out both}
 @media(prefers-reduced-motion:reduce){.reveal-item,dialog[open],dialog[open]::backdrop,.custom-options{animation:none!important}.recipe,.progbar i{transition:none!important}}
+
+/* Shopping list: distinct supermarket departments */
+.shopping .shop-cols{padding:10px 10px 12px;border-bottom:1px solid var(--line);font-size:12px;color:#56594b}
+.shop-cols .check-heading:last-child{color:var(--cranberry-dark)}
+.shop-list{padding:12px 3px 8px 0;scrollbar-gutter:stable}
+.shop-group{--group-ink:#505f36;--group-bg:#e6ebda;--group-line:#d5ddc4;border:1px solid var(--group-line);border-radius:15px;background:var(--white);margin-bottom:20px;overflow:hidden}
+.shop-group:last-child{margin-bottom:0}
+.shop-group[data-cat="Carnes"]{--group-ink:#96353e;--group-bg:#f6e5e4;--group-line:#ead3d1}
+.shop-group[data-cat="Refrigerados"]{--group-ink:#694478;--group-bg:#eee6f4;--group-line:#e4d7ec}
+.shop-group[data-cat="Despensa"]{--group-ink:#83532e;--group-bg:#f3e6d4;--group-line:#e7d6bd}
+.shop-group[data-cat="Bebidas"]{--group-ink:#355e68;--group-bg:#e3edf0;--group-line:#d1e2e7}
+.shop-group[data-cat="Outros"]{--group-ink:#5c5e54;--group-bg:#eeeae1;--group-line:#e2ded3}
+.shop-cat{display:flex;align-items:center;gap:10px;margin:0;padding:12px 11px;background:var(--group-bg);color:var(--group-ink);border-radius:0;border-bottom:1px solid var(--group-line);font-size:17px;font-weight:700;line-height:1.15;letter-spacing:-.025em}
+.shop-cat-icon{width:35px;height:35px;display:grid;place-items:center;flex:none;background:#fffdf9b8;border-radius:10px}
+.shop-cat-icon svg{width:22px;height:22px;stroke-width:1.8}
+.shop-cat-title{min-width:0;flex:1;overflow-wrap:anywhere}
+.shop-cat-count{display:block;font-size:12px;font-weight:600;letter-spacing:0;margin-top:4px}
+.shop-cat-progress{font-size:11px;font-weight:700;letter-spacing:0;border-radius:99px;padding:5px 8px;background:#fffdf9b8;white-space:nowrap}
+.shop-group .shop-row{padding:11px 9px;min-height:66px;border-bottom:1px solid #e9e5dc;align-items:center}
+.shop-group .shop-row:last-child{border-bottom:0}
+.shop-group .shop-row:nth-child(odd){background:#fbf9f4}
+.shop-item{min-width:0;overflow-wrap:anywhere}
+.shop-group .shop-item strong{font-size:15px;font-weight:700;line-height:1.25}
+.shop-group .shop-item small{font-size:13px;font-weight:600;color:#515545;line-height:1.35;margin-top:4px}
+.shop-group .shop-item .breakdown{font-size:11px;line-height:1.4;color:#6e7063;margin-top:5px}
+.shop-group .shop-row.covered .shop-item strong{color:#6e7063}
+.shop-group .check{min-height:44px}
+.shop-group .check input{width:25px;height:25px;border-color:#a5a895}
+.shop-group .check input:checked{border-color:var(--olive)}
+.shop-group .check.buy input:checked{border-color:var(--cranberry)}
+@media(max-width:1000px){.shop-list{padding:12px 0 4px;scrollbar-gutter:auto}.shop-group{margin-bottom:22px}.shop-cat{font-size:18px}.shop-group .shop-item strong{font-size:16px}.shop-group .shop-item small{font-size:14px}.shop-group .shop-item .breakdown{font-size:12px}}
+@media(max-width:380px){.shopping{padding-inline:11px}.shopping .shop-cols,.shop-group .shop-row{grid-template-columns:minmax(0,1fr) 46px 49px;gap:4px;padding-inline:7px}.shop-cat{padding:10px 8px;gap:7px;font-size:16px}.shop-cat-icon{width:30px;height:30px}.shop-cat-progress{padding:5px;font-size:10px}}
+@media print{.shop-list{padding:0;scrollbar-gutter:auto}.shop-group{overflow:visible;margin-bottom:14px;border-color:#bbb}.shop-cat{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.shop-group .shop-row{min-height:0;padding:6px 9px}.shop-group .shop-item strong{font-size:13px}}
 </style></head>
 <body>
 <div class="shell">
@@ -143,6 +176,19 @@ const defaultState=()=>({version:1,seasonDefaults:2,menuVersion:3,extras:[],extr
 let state=defaultState();try{const s=JSON.parse(localStorage.getItem('a-mesa-2026-v1'));if(s&&s.version===1){state={...state,...s,qty:{...state.qty,...s.qty},event:{...state.event,...s.event}};if(s.menuVersion!==3){state.checks={...state.checks};if(!Object.hasOwn(state.checks,'Frango desfiado'))state.checks['Frango desfiado']={home:true,bought:false};state.menuVersion=3;localStorage.setItem('a-mesa-2026-v1',JSON.stringify(state))}if(s.seasonDefaults!==2){state.event={...state.event,...Object.fromEntries(R.map(r=>[r.id,r.eventDefault||'natal']))};state.seasonDefaults=2;localStorage.setItem('a-mesa-2026-v1',JSON.stringify(state))}}}catch(e){}
 function allRecipes(){return R.concat(state.customRecipes||[])}
 const SHOP_CATS=['Hortifruti','Carnes','Refrigerados','Despensa','Bebidas','Outros'];
+const SHOP_CAT_ICONS={
+ Hortifruti:'<path d="M12 21c-1.5 0-2.1-1-3.5-1S6 21 5 19c-2-3-4-8-1-11 2-2 5-1 8 0 3-1 6-2 8 0 3 3 1 8-1 11-1 2-2 1-3.5 1S13.5 21 12 21zM12 8c0-3 2-5 5-5M12 8c0-2-1-4-3-5"/>',
+ Carnes:'<path d="M15 3a6 6 0 0 1 6 6c0 4-4 7-7 7l-3-1-3 3a2.7 2.7 0 1 1-4-3 2.7 2.7 0 1 1 3-4l3-3c0-3 2-5 5-5z"/>',
+ Refrigerados:'<path d="M12 2v20M4 7l16 10M4 17 20 7M8 4l4 4 4-4M8 20l4-4 4 4M3 11l5-1-1-5M21 13l-5 1 1 5M3 13l5 1-1 5M21 11l-5-1 1-5"/>',
+ Despensa:'<rect x="6" y="6" width="12" height="15" rx="2"/><rect x="7" y="3" width="10" height="3" rx="1"/><path d="M6 11h12M6 17h12M10 14h4"/>',
+ Bebidas:'<path d="M9 3h6v4l3 4v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9l3-4zM9 7h6M6 13h12v4H6"/>',
+ Outros:'<path d="M3 8l9-5 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/>'
+};
+function shopGroupHeader(cat,rows){
+ const missing=rows.filter(a=>{const s=checkFor(a.name);return !s.home&&!s.bought}).length;
+ return '<section class="shop-group" data-cat="'+esc(cat)+'" aria-label="'+esc(cat)+'"><h3 class="shop-cat"><span class="shop-cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+SHOP_CAT_ICONS[cat]+'</svg></span><span class="shop-cat-title">'+esc(cat)+'<span class="shop-cat-count">'+rows.length+(rows.length===1?' item':' itens')+'</span></span><span class="shop-cat-progress">'+(missing?missing+(missing===1?' falta':' faltam'):'Completo ✓')+'</span></h3>';
+}
+
 const DISH_CATS=['Entrada','Principal','Acompanhamento','Sobremesa'];
 const norm=s=>String(s).trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ');
 const aliases={'mussarela':'mucarela','biscoito maizena':'bolacha maisena','biscoito maisena':'bolacha maisena','bolacha maizena':'bolacha maisena','creme de leite':'creme de leite de caixinha','passas':'uva-passa','uva passa':'uva-passa','pimenta do reino':'pimenta-do-reino'};
@@ -257,12 +303,12 @@ function renderCards(){const recipes=allRecipes(),selected=recipes.filter(r=>mat
 function collect(event='all'){const map=Object.create(null);const entries=allRecipes().filter(r=>matchesEvent(r,event)).map(r=>({r,q:(state.qty[r.id]||0)*(state.event[r.id]==='both'&&(event==='all'||event==='both')?2:1),ingredients:ingFor(r)}));if(event!=='none')entries.push({r:{short:'Temperos gerais'},q:1,ingredients:generalIngredients});const extras=(state.extras||[]).filter(i=>event==='all'||i.event==='all'||i.event===event||(i.event==='both'&&(event==='natal'||event==='ano')));entries.push({r:{short:'Item avulso'},q:1,ingredients:extras});entries.forEach(({r,q,ingredients})=>{if(!q)return;ingredients.forEach(i=>{const a=map[i.name]??=( {name:i.name,cat:i.cat,units:{},unknown:[],recipes:new Set(),notes:new Set(),extraIds:[]});if(i.extraId&&r.short==='Item avulso')a.extraIds.push(i.extraId);a.recipes.add(r.short);if(i.qty===null){if(!a.unknown.includes(i.unit||'qtd. a definir'))a.unknown.push(i.unit||'qtd. a definir')}else a.units[i.unit]=(a.units[i.unit]||0)+i.qty*q;if(i.note)a.notes.add(i.note);if(i.optional)a.notes.add('opcional')})});return Object.values(map).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
 function total(a){const units=Object.entries(a.units).map(([u,q])=>amount(q,u));return [...units,...a.unknown.map(u=>u==='raspas'?'raspas (qtd. não informada)':u)].join(' + ')}
 function checkFor(name){return Object.hasOwn(state.checks,name)?state.checks[name]:{}}
-function setCheck(name,type,checked){if(!Object.hasOwn(state.checks,name))state.checks[name]={};state.checks[name][type]=checked;persist();renderShop()}
+function setCheck(name,type,checked){const list=$('shop-list'),scroll=list.scrollTop;const focused=document.activeElement?.dataset?.name===name&&document.activeElement?.dataset?.type===type;if(!Object.hasOwn(state.checks,name))state.checks[name]={};state.checks[name][type]=checked;persist();renderShop();list.scrollTop=scroll;if(focused){const next=Array.from(list.querySelectorAll('input')).find(el=>el.dataset.name===name&&el.dataset.type===type);next?.focus({preventScroll:true})}}
 function renderShop(){drawShopSelects();const all=collect(shopEvent),covered=all.filter(a=>{const s=checkFor(a.name);return s.home||s.bought}).length,home=all.filter(a=>checkFor(a.name).home).length,bought=all.filter(a=>checkFor(a.name).bought).length,pending=all.length-covered,percent=all.length?Math.round(covered/all.length*100):0;
 $('shop-sub').textContent=all.length+' ingredientes · '+(shopEvent==='all'?'todas as receitas incluídas':events.find(e=>e[0]===shopEvent)[1]);$('progress').innerHTML='<div class="prog-top"><span>Compras encaminhadas</span><strong>'+percent+'%</strong></div><div class="progbar"><i style="width:'+percent+'%"></i></div><div class="prog-details"><span>'+home+' em casa</span><span>'+bought+' comprados</span><span>'+pending+' faltam</span></div>';$('mobile-pending').textContent=pending;
 const normalized=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let visible=all.filter(a=>{const s=checkFor(a.name);return normalized(a.name).includes(normalized(query))&&(shopFilter==='all'||(shopFilter==='pending'&&!s.home&&!s.bought)||(shopFilter==='home'&&s.home)||(shopFilter==='bought'&&s.bought))});
-const cats=SHOP_CATS;$('shop-list').innerHTML=cats.map(c=>{const rows=visible.filter(a=>a.cat===c);if(!rows.length)return '';return '<h3 class="shop-cat">'+c+'</h3>'+rows.map(a=>{const s=checkFor(a.name),name=esc(a.name);return '<div class="shop-row '+((s.home||s.bought)?'covered':'')+'"><div class="shop-item"><strong>'+name+'</strong><small>'+esc(total(a))+'</small><span class="breakdown">'+esc([...a.recipes].join(' · '))+(a.notes.size?' · '+esc([...a.notes].join('; ')):'')+'</span>'+a.extraIds.map((id,n)=>'<button class="mini-edit" type="button" onclick="openItemEditor(\'shop\',\''+id+'\')">Editar avulso'+(a.extraIds.length>1?' '+(n+1):'')+'</button>').join(' ')+'</div><label class="check"><input type="checkbox" aria-label="'+name+': já tenho em casa" data-name="'+name+'" data-type="home" '+(s.home?'checked':'')+'></label><label class="check buy"><input type="checkbox" aria-label="'+name+': comprado" data-name="'+name+'" data-type="bought" '+(s.bought?'checked':'')+'></label></div>'}).join('')}).join('')||'<div class="empty">Sem ingredientes neste filtro.</div>';
+const cats=SHOP_CATS;$('shop-list').innerHTML=cats.map(c=>{const rows=visible.filter(a=>a.cat===c);if(!rows.length)return '';return shopGroupHeader(c,rows)+rows.map(a=>{const s=checkFor(a.name),name=esc(a.name);return '<div class="shop-row '+((s.home||s.bought)?'covered':'')+'"><div class="shop-item"><strong>'+name+'</strong><small>'+esc(total(a))+'</small><span class="breakdown">'+esc([...a.recipes].join(' · '))+(a.notes.size?' · '+esc([...a.notes].join('; ')):'')+'</span>'+a.extraIds.map((id,n)=>'<button class="mini-edit" type="button" onclick="openItemEditor(\'shop\',\''+id+'\')">Editar avulso'+(a.extraIds.length>1?' '+(n+1):'')+'</button>').join(' ')+'</div><label class="check"><input type="checkbox" aria-label="'+name+': já tenho em casa" data-name="'+name+'" data-type="home" '+(s.home?'checked':'')+'></label><label class="check buy"><input type="checkbox" aria-label="'+name+': comprado" data-name="'+name+'" data-type="bought" '+(s.bought?'checked':'')+'></label></div>'}).join('')+'</section>'}).join('')||'<div class="empty">Sem ingredientes neste filtro.</div>';
 stagger($('shop-list'),shopEvent+'|'+shopFilter+'|'+visible.map(a=>a.name).join(','),'shop');$('shop-list').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>setCheck(el.dataset.name,el.dataset.type,el.checked)))}
 function render(){renderCards();renderShop()}
 function openRecipe(id,refresh=false){const r=allRecipes().find(x=>x.id===id);if(!r)return;activeRecipe=id;const dialog=$('recipe-dialog'),q=state.qty[id]||0,i=R.indexOf(r),m=q||1;const ingredients=ingFor(r);const groups=[...new Set(ingredients.map(x=>x.group))];const stepsDone=r.steps.filter((_,i)=>state.step[id+'-'+i]).length;
