@@ -130,10 +130,18 @@ dialog[open]::backdrop{animation:backdrop-in .22s ease-out both}
 @media(max-width:1000px){.shop-list{padding:12px 0 4px;scrollbar-gutter:auto}.shop-group{margin-bottom:22px}.shop-cat{font-size:18px}.shop-group .shop-item strong{font-size:16px}.shop-group .shop-item small{font-size:14px}.shop-group .shop-item .breakdown{font-size:12px}}
 @media(max-width:380px){.shopping{padding-inline:11px}.shopping .shop-cols,.shop-group .shop-row{grid-template-columns:minmax(0,1fr) 46px 49px;gap:4px;padding-inline:7px}.shop-cat{padding:10px 8px;gap:7px;font-size:16px}.shop-cat-icon{width:30px;height:30px}.shop-cat-progress{padding:5px;font-size:10px}}
 @media print{.shop-list{padding:0;scrollbar-gutter:auto}.shop-group{overflow:visible;margin-bottom:14px;border-color:#bbb}.shop-cat{break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.shop-group .shop-row{min-height:0;padding:6px 9px}.shop-group .shop-item strong{font-size:13px}}
+
+.sync-state{display:inline-flex;align-items:center;gap:5px;margin:6px 0 0;color:var(--olive);font-weight:600;font-size:12px;line-height:1.2}
+.sync-state:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.sync-state[data-status=pending]{color:var(--plum-dark)}.sync-state[data-status=error]{color:var(--cranberry-dark)}
+.sync-overlay{position:fixed;inset:0;z-index:100;background:#f3efe6f2;display:grid;place-items:center;padding:20px}
+.sync-overlay[hidden]{display:none}.sync-panel{width:min(400px,100%);padding:25px;border:1px solid var(--line);border-radius:22px;background:var(--white);text-align:center}
+.sync-panel h2{font:500 26px/1.2 var(--serif);margin-bottom:10px}.sync-panel p{font-size:15px;color:var(--muted)}.sync-panel button{margin-top:15px}
+@media print{.sync-state,.sync-overlay{display:none!important}}
 </style></head>
 <body>
-<div class="shell">
-<header class="top"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v19M18 3c-3 3-3 9 0 10v9"/></svg></div><div><div class="brand-name">Snaxx Holidays</div><small>Ceias de fim de ano · 2026</small></div></div><div class="top-actions"><button class="quiet" id="print-btn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span>Imprimir lista</span></button><button class="quiet" id="settings-btn" aria-label="Dados e preferências"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 0 1-4 0v-.08A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.08A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.08A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg><span>Dados</span></button></div></header>
+<div id="sync-overlay" class="sync-overlay"><div class="sync-panel"><h2>Sincronizando planejamento</h2><p id="sync-message">Conectando à lista de compras compartilhada.</p><button class="primary" id="sync-retry" hidden>Tentar novamente</button></div></div><div class="shell" inert>
+<header class="top"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v19M18 3c-3 3-3 9 0 10v9"/></svg></div><div><div class="brand-name">Snaxx Holidays</div><small>Ceias de fim de ano · 2026</small><span class="sync-state" id="sync-state" role="status" aria-live="polite" data-status="pending">Conectando…</span></div></div><div class="top-actions"><button class="quiet" id="print-btn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span>Imprimir lista</span></button><button class="quiet" id="settings-btn" aria-label="Dados e preferências"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 0 1-4 0v-.08A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.08A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.08A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg><span>Dados</span></button></div></header>
 <main class="layout">
 <section class="catalog"><div class="intro"><div><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 10h3l-5 6h5l-3 4h12l-3-4h5l-5-6h3zM12 20v2"/></svg> Natal <span class="holiday-separator">·</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13-3 9 9-3M5 13l6 6M5 13l3-3 6 6-3 3M14 3l-1 4m7-2-3 3m4 5-4-1M10 3l1 2m10 14-2-1M16 10l1 1"/></svg> Réveillon</div><h1>Fim de ano <em>à mesa.</em></h1><p>Seu cardápio, receitas e compras em um só lugar.</p></div><div class="date-stamp" aria-label="24 e 31 de dezembro"><div class="date-box" title="Natal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 10h3l-5 6h5l-3 4h12l-3-4h5l-5-6h3zM12 20v2"/></svg><strong>24</strong><span>Dez</span></div><span class="date-divider">·</span><div class="date-box" title="Ano novo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13-3 9 9-3M5 13l6 6M5 13l3-3 6 6-3 3M14 3l-1 4m7-2-3 3m4 5-4-1M10 3l1 2m10 14-2-1M16 10l1 1"/></svg><strong>31</strong><span>Dez</span></div></div></div>
 <div class="section-head"><h2>Cardápio</h2><div class="section-actions"><span id="recipe-count"></span><button class="add-action" id="new-recipe-btn" type="button">+ Nova receita</button></div></div><div class="filters" id="event-filters"></div>
@@ -143,7 +151,7 @@ dialog[open]::backdrop{animation:backdrop-in .22s ease-out both}
 <div class="shop-cols"><span>Ingrediente / total</span><span class="check-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Em casa</span></span><span class="check-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h11l3-9H6M9 20h.01M18 20h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Comprei</span></span></div><div class="shop-list" id="shop-list"></div><p style="font-size:11px;color:var(--muted);margin-top:12px">Marque quando tiver a quantidade total necessária. Os checks são globais entre as ceias; revise-os se alterar as quantidades.</p><div class="shop-foot"><button class="primary" id="copy-btn"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg> Copiar faltantes</button><button class="secondary" id="reset-checks">Limpar checks</button></div>
 </aside></main></div>
 <nav class="mobile-nav" aria-label="Navegação"><button id="nav-menu" class="active"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg> Cardápio</button><button id="nav-shop"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 13H5L3 8Zm4 0 5-6 5 6M9 12v5m6-5v5"/></svg> Compras <b id="mobile-pending">0</b></button></nav>
-<dialog id="recipe-dialog" aria-labelledby="detail-title"></dialog><dialog id="edit-dialog" aria-labelledby="editor-title"></dialog><dialog id="settings-dialog" aria-labelledby="settings-title"><div class="utility"><button class="close" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button><h2 id="settings-title">Seus dados</h2><p>Os checks, quantidades e a organização das ceias são salvos neste navegador. Para transferir entre dispositivos, exporte um backup e importe-o no outro.</p><div class="action-list"><button id="export-btn">Exportar backup (.json)</button><button id="import-btn">Importar backup (.json)</button><button id="reset-all">Restaurar planejamento inicial</button></div><input id="backup-file" type="file" accept=".json,application/json" hidden></div></dialog><div class="toast" id="toast" role="status"></div>
+<dialog id="recipe-dialog" aria-labelledby="detail-title"></dialog><dialog id="edit-dialog" aria-labelledby="editor-title"></dialog><dialog id="settings-dialog" aria-labelledby="settings-title"><div class="utility"><button class="close" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button><h2 id="settings-title">Seus dados</h2><p>Os dados são salvos no servidor e compartilhados entre todos os aparelhos. Qualquer pessoa com o endereço do site pode editar a lista. Você também pode exportar um backup.</p><div class="action-list"><button id="export-btn">Exportar backup (.json)</button><button id="import-btn">Importar backup (.json)</button><button id="reset-all">Restaurar planejamento inicial</button></div><input id="backup-file" type="file" accept=".json,application/json" hidden></div></dialog><div class="toast" id="toast" role="status"></div>
 <script>
 const I=(name,qty,unit,cat,group='Ingredientes',note='',optional=false)=>({name,qty,unit,cat,group,note,optional});
 const R=[
@@ -173,7 +181,7 @@ steps:['Com a panela fora do fogo, misture o leite condensado, o creme de leite,
 ];
 const generalIngredients=[{"name":"Mel","qty":null,"unit":"","cat":"Despensa","group":"Ingredientes","note":"","optional":false},{"name":"Cebolinha","qty":2,"unit":"maços","cat":"Hortifruti","group":"Ingredientes","note":"","optional":false},{"name":"Cebola","qty":null,"unit":"","cat":"Hortifruti","group":"Ingredientes","note":"","optional":false},{"name":"Pimentão","qty":1,"unit":"un.","cat":"Hortifruti","group":"Ingredientes","note":"","optional":false}];
 const defaultState=()=>({version:1,seasonDefaults:2,menuVersion:3,extras:[],extraIngredients:{},customRecipes:[],qty:Object.fromEntries(R.map(r=>[r.id,1])),event:Object.fromEntries(R.map(r=>[r.id,r.eventDefault||'natal'])),checks:{'Frango desfiado':{home:true,bought:false}},step:{},cheese:'Gruyère',optional:true});
-let state=defaultState();try{const s=JSON.parse(localStorage.getItem('a-mesa-2026-v1'));if(s&&s.version===1){state={...state,...s,qty:{...state.qty,...s.qty},event:{...state.event,...s.event}};if(s.menuVersion!==3){state.checks={...state.checks};if(!Object.hasOwn(state.checks,'Frango desfiado'))state.checks['Frango desfiado']={home:true,bought:false};state.menuVersion=3;localStorage.setItem('a-mesa-2026-v1',JSON.stringify(state))}if(s.seasonDefaults!==2){state.event={...state.event,...Object.fromEntries(R.map(r=>[r.id,r.eventDefault||'natal']))};state.seasonDefaults=2;localStorage.setItem('a-mesa-2026-v1',JSON.stringify(state))}}}catch(e){}
+let state=defaultState(),legacyPresent=false;try{const s=JSON.parse(localStorage.getItem('a-mesa-2026-v1'));if(s&&s.version===1){legacyPresent=true;state={...state,...s,qty:{...state.qty,...s.qty},event:{...state.event,...s.event}};if(s.menuVersion!==3){state.checks={...state.checks};if(!Object.hasOwn(state.checks,'Frango desfiado'))state.checks['Frango desfiado']={home:true,bought:false};state.menuVersion=3}if(s.seasonDefaults!==2){state.event={...state.event,...Object.fromEntries(R.map(r=>[r.id,r.eventDefault||'natal']))};state.seasonDefaults=2}}}catch(e){}
 function allRecipes(){return R.concat(state.customRecipes||[])}
 const SHOP_CATS=['Hortifruti','Carnes','Refrigerados','Despensa','Bebidas','Outros'];
 const SHOP_CAT_ICONS={
@@ -201,7 +209,7 @@ const makeId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,
 const safeId=id=>typeof id==='string'&&/^[a-z0-9-]+$/.test(id);
 let menuFilter='all' ,shopFilter='all',query='',shopEvent='all',activeRecipe=null;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const persist=()=>{try{localStorage.setItem('a-mesa-2026-v1',JSON.stringify(state))}catch(e){}};
+const persist=()=>saveChange();
 const svg=(p)=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
 const clock=svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),ext=svg('<path d="M9 6H5v13h13v-4M13 5h6v6m0-6-9 9"/>');
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('pt-BR',{maximumFractionDigits:3});
@@ -325,7 +333,7 @@ $('settings-btn').onclick=()=>$('settings-dialog').showModal();
 $('export-btn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ceia-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado.')};
 $('import-btn').onclick=()=>$('backup-file').click();
 $('backup-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(s.version===1&&s.qty&&s.event){for(const r of R){if(r.eventDefault&&!(r.id in s.qty)&&!(r.id in s.event)){s.qty[r.id]=1;s.event[r.id]=r.eventDefault}}}if(!validExtensions(s))throw Error('invalid');if(s.version!==1||!R.concat(s.customRecipes||[]).every(r=>Number.isInteger(s.qty?.[r.id])&&s.qty[r.id]>=0&&s.qty[r.id]<=20&&events.slice(1).some(x=>x[0]===s.event?.[r.id]))||!s.checks||typeof s.checks!=='object'||!s.step||typeof s.step!=='object'||!['Gruyère','Muçarela'].includes(s.cheese)||typeof s.optional!=='boolean')throw Error('invalid');if(confirm('Substituir o planejamento atual por este backup?')){if(s.menuVersion!==3){if(!Object.hasOwn(s.checks,'Frango desfiado'))s.checks['Frango desfiado']={home:true,bought:false};s.menuVersion=3}state={...defaultState(),...s};persist();render();$('settings-dialog').close();toast('Backup importado.')}}catch{toast('Arquivo de backup inválido.')}e.target.value=''};
-$('reset-all').onclick=()=>{if(confirm('Restaurar o cardápio original e remover itens e receitas adicionados neste navegador?')){state=defaultState();persist();render();$('settings-dialog').close();toast('Planejamento restaurado.')}};
+$('reset-all').onclick=()=>{if(confirm('Restaurar o cardápio original e remover itens e receitas adicionados em todos os aparelhos?')){state=defaultState();persist();render();$('settings-dialog').close();toast('Planejamento restaurado.')}};
 function mobileTab(shop){document.body.classList.toggle('mobile-shop',shop);$('nav-menu').classList.toggle('active',!shop);$('nav-shop').classList.toggle('active',shop);window.scrollTo(0,0)}
 $('nav-menu').onclick=()=>mobileTab(false);$('nav-shop').onclick=()=>mobileTab(true);
 let lastCardKey='',lastShopKey='';
@@ -380,7 +388,146 @@ function removeCustomRecipe(id){if(!confirm('Excluir esta receita e seus ingredi
 $('new-recipe-btn').onclick=openNewRecipe;
 $('new-item-btn').onclick=()=>openItemEditor('shop');
 
-render();
+// Server state is canonical. A versioned read/compare-and-swap keeps changes
+// from two devices from overwriting unrelated entries.
+const copy = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+const same = (a,b) => {
+ if(a===b)return true;
+ if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>same(v,b[i]));
+ if(a&&b&&typeof a==='object'&&typeof b==='object'){const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]));}
+ return false;
+};
+const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const keyFor = arr => arr.every(x => object(x) && typeof x.extraId === 'string') ? 'extraId'
+  : arr.every(x => object(x) && typeof x.id === 'string') ? 'id' : null;
+
+// Only keyed collections merge entry-by-entry; ordered plain lists are atomic.
+function rebase(base, local, remote) {
+  if (same(base,local)) return copy(remote);
+  if (same(base,remote) || same(local,remote)) return copy(local);
+  if (Array.isArray(base) && Array.isArray(local) && Array.isArray(remote)){
+    const key=keyFor([...base,...local,...remote]);
+    if (!key) return copy(local);
+    const maps=[base,local,remote].map(a=>new Map(a.map(x=>[x[key],x])));
+    const ids=new Set([...maps[2].keys(),...maps[1].keys()]);
+    return [...ids].map(id=>rebase(maps[0].get(id),maps[1].get(id),maps[2].get(id))).filter(x=>x!==undefined);
+  }
+  if (object(local) && object(remote) && (object(base)||base===undefined)){
+    const old=base||{};
+    const result=Object.create(null);
+    for(const k of new Set([...Object.keys(old),...Object.keys(local),...Object.keys(remote)])){
+      const val=rebase(Object.hasOwn(old,k)?old[k]:undefined,Object.hasOwn(local,k)?local[k]:undefined,Object.hasOwn(remote,k)?remote[k]:undefined);
+      if(val!==undefined)result[k]=val;
+    }
+    return result;
+  }
+  // If both changed exactly the same field, the last successful write wins.
+  return copy(local);
+}
+
+
+// Shared Supabase planner: no device-local data is written.
+const SYNC_URL = "https://hbqvcyppetiwomawmglj.supabase.co";
+const SYNC_KEY = "sb_publishable_JJkg87GWw_FcBND_wVgv3g_rTkYR3IX";
+const copyState = v=>JSON.parse(JSON.stringify(v));
+let serverState=null, revision=-1, localBase=null, syncing=false, timer=null, syncReady=false, pending=false;
+function syncStatus(message,type){
+ const text=$('sync-state');text.textContent=message;text.dataset.status=type;
+}
+const rpc=async(name,body={})=>{
+ const response=await fetch(SYNC_URL+'/rest/v1/rpc/'+name,{
+   method:'POST',headers:{'Content-Type':'application/json','apikey':SYNC_KEY},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(12000)
+ });
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ return response.json();
+};
+function verifiedState(raw){
+ if(!raw||raw.version!==1||!validExtensions(raw)||!raw.checks||Array.isArray(raw.checks)||typeof raw.checks!=='object'||
+  !raw.step||Array.isArray(raw.step)||typeof raw.step!=='object'||!['Gruyère','Muçarela'].includes(raw.cheese)||typeof raw.optional!=='boolean'||
+  !R.concat(raw.customRecipes||[]).every(r=>Number.isInteger(raw.qty?.[r.id])&&raw.qty[r.id]>=0&&raw.qty[r.id]<=20&&events.slice(1).some(e=>e[0]===raw.event?.[r.id])))throw Error('Dados inválidos');
+ // A public planner is intentionally editable. Reject malformed values before any DOM rendering.
+ return {...defaultState(),...raw};
+}
+function renderSynced(){
+ const list=$('shop-list'),scroll=list.scrollTop;
+ if($('edit-dialog').open||openDropdown)return;
+ render();list.scrollTop=scroll;
+ if(activeRecipe){if(allRecipes().some(r=>r.id===activeRecipe))openRecipe(activeRecipe,true);else $('recipe-dialog').close()}
+}
+function rememberServer(data){revision=Number(data.revision);serverState=verifiedState(data.planner)}
+function scheduleSync(delay=200){clearTimeout(timer);timer=setTimeout(syncNow,delay)}
+function saveChange(){
+ if(!syncReady)return;
+ pending=true;syncStatus('Salvando…','pending');scheduleSync();
+}
+async function startSync(){
+ if(syncing||syncReady)return;
+ syncing=true;syncStatus('Conectando ao servidor…','pending');$('sync-retry').hidden=true;
+ try{
+   let remote=await rpc('snaxx_read');
+   const hadServerData=remote.planner!==null;
+   if(remote.planner===null){
+    // The first device seeds the new database with its existing planner, not a blank list.
+    const seed=verifiedState(state);
+    remote=await rpc('snaxx_save',{expected_revision:Number(remote.revision),new_planner:seed});
+    if(remote.planner===null)throw Error('Inicialização incompleta');
+   }
+   rememberServer(remote);
+   const legacy=copyState(state);
+   state=copyState(serverState);localBase=copyState(serverState);
+   // On a different device, never silently replace the shared list with older local data.
+   if(hadServerData&&legacyPresent&&!same(legacy,defaultState())&&!same(legacy,serverState)){
+     if(confirm('Este aparelho possui dados antigos ainda não compartilhados. Combinar as alterações locais com a lista do servidor?')){
+       state=verifiedState(rebase(defaultState(),legacy,serverState));
+       pending=!same(state,serverState);
+     }
+   }
+   syncReady=true;renderSynced();document.querySelector('.shell').inert=false;
+   $('sync-overlay').hidden=true;syncStatus(pending?'Salvando…':'Sincronizado',pending?'pending':'ok');
+   // Retire old device-local planner only after server confirmation.
+   if(!pending){try{localStorage.removeItem('a-mesa-2026-v1')}catch{}}
+   else{syncStatus('Salvando…','pending');scheduleSync()}
+ }catch(err){syncStatus('Sem conexão com o servidor','error');$('sync-retry').hidden=false;$('sync-message').textContent='Não foi possível conectar. Seus dados anteriores ainda não foram apagados.'}
+ finally{syncing=false}
+}
+async function syncNow(){
+ if(!syncReady||syncing)return;
+ if($('edit-dialog').open||openDropdown){scheduleSync(700);return}
+ syncing=true;
+ try{
+  const remote=await rpc('snaxx_read');
+  const observed=verifiedState(remote.planner), observedRevision=Number(remote.revision);
+  if($('edit-dialog').open||openDropdown){scheduleSync(700);return}
+  if(pending){
+   const before=copyState(state);
+   const merged=verifiedState(rebase(localBase,before,observed));
+   const saved=await rpc('snaxx_save',{expected_revision:observedRevision,new_planner:merged});
+   if(!saved.ok){scheduleSync(200);return}
+   rememberServer(saved);
+   if($('edit-dialog').open||openDropdown){localBase=before;pending=true;scheduleSync(700);return}
+   // Preserve further clicks made while the request was in flight.
+   const latest=copyState(state);
+   state=verifiedState(rebase(before,latest,serverState));localBase=copyState(serverState);
+   pending=!same(state,serverState);renderSynced();
+   if(pending){syncStatus('Salvando…','pending');scheduleSync()}else {syncStatus('Sincronizado','ok');try{localStorage.removeItem('a-mesa-2026-v1')}catch{}}
+  }else if(observedRevision!==revision){
+   // A local edit during the read must be reconciled before replacing the view.
+   if(pending){scheduleSync();return}
+   rememberServer(remote);state=copyState(serverState);localBase=copyState(serverState);renderSynced();syncStatus('Sincronizado','ok');
+  }else syncStatus('Sincronizado','ok');
+ }catch(err){syncStatus(pending?'Sem conexão · alterações pendentes':'Sem conexão · tentando novamente','error');if(pending)scheduleSync(3000)}
+ finally{syncing=false}
+}
+function launchSync(){
+ document.querySelector('.shell').inert=true;
+ $('sync-retry').onclick=startSync;startSync();
+ setInterval(()=>{if(!document.hidden){if(syncReady)syncNow();else startSync()}},4000);
+ window.addEventListener('focus',()=>syncReady?syncNow():startSync());
+ window.addEventListener('online',()=>syncReady?syncNow():startSync());
+ window.addEventListener('beforeunload',e=>{if(pending){e.preventDefault();e.returnValue=''}});
+}
+
+render();launchSync();
 </script>
 </body>
 </html>
