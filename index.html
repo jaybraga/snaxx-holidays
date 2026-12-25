@@ -164,7 +164,16 @@ dialog[open]::backdrop{animation:backdrop-in .22s ease-out both}
 @media print{.prep-panel,.prep-card-status{display:none!important}}
 @media(prefers-reduced-motion:reduce){.prep-chevron,.prep-overall-track i{transition:none}}
 </style><style>.photo.food-rice,.detail-header .photo.food-rice{background-image:url('arroz-festivo.jpg');background-size:cover;background-position:center;outline:none}.photo.food-tender,.detail-header .photo.food-tender{background-image:url('tender-balsamico.jpg');background-size:cover;background-position:center;outline:none}.photo.food-pernil,.detail-header .photo.food-pernil{background-image:url('pernil-crosta.jpg');background-size:cover;background-position:center;outline:none}.photo.food-bis-branco,.detail-header .photo.food-bis-branco{background-image:url('torta-bis-branco.jpg');background-size:cover;background-position:center;outline:none}.photo.food-pudim,.detail-header .photo.food-pudim{background-image:url('pudim-merengue.jpg');background-size:cover;background-position:center;outline:none}</style>
-</head>
+<style>
+.recipe-edit-core{margin:10px 0 8px;display:inline-flex;font-size:12px;padding:7px 11px}
+.recipe-savebar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -5px 18px #28251c0b}
+.recipe-savebar[data-dirty="true"]{background:#fff6e9;border-color:#e6c69b}
+.recipe-save-label{font-size:12px;color:var(--muted);font-weight:600}
+.recipe-savebar[data-dirty="true"] .recipe-save-label{color:#865422}
+.recipe-savebar .primary{flex:none;white-space:nowrap}.recipe-savebar .primary:disabled{opacity:.42;cursor:default;pointer-events:none}
+#recipe-exit-dialog{width:min(440px,calc(100% - 36px))}.recipe-exit-content{padding:25px}.recipe-exit-content h2{font:500 29px/1.1 var(--serif);letter-spacing:-.035em}.recipe-exit-content p{font-size:14px;color:var(--muted);margin:12px 0 20px}.recipe-exit-actions{display:flex;flex-direction:column;gap:9px}.recipe-exit-actions button{min-height:44px}.recipe-exit-actions #recipe-exit-discard{color:#a64737}
+@media(max-width:500px){.recipe-savebar{padding:10px 13px;gap:8px}.recipe-savebar .primary{padding:10px 12px;min-height:44px}.recipe-save-label{font-size:11px;max-width:45%}.recipe-exit-content{padding:20px}}
+</style></head>
 <body>
 <div id="sync-overlay" class="sync-overlay"><div class="sync-panel"><h2>Sincronizando planejamento</h2><p id="sync-message">Conectando à lista de compras compartilhada.</p><button class="primary" id="sync-retry" hidden>Tentar novamente</button></div></div><div class="shell" inert>
 <header class="top"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v19M18 3c-3 3-3 9 0 10v9"/></svg></div><div><div class="brand-name">Snaxx Holidays</div><small>Ceias de fim de ano · 2026</small><span class="sync-state" id="sync-state" role="status" aria-live="polite" data-status="pending">Conectando…</span></div></div><div class="top-actions"><button class="quiet" id="print-btn"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span>Imprimir lista</span></button><button class="quiet" id="settings-btn" aria-label="Dados e preferências"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 0 1-4 0v-.08A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.08A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.08A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg><span>Dados</span></button></div></header>
@@ -177,7 +186,7 @@ dialog[open]::backdrop{animation:backdrop-in .22s ease-out both}
 <div class="shop-cols"><span>Ingrediente / total</span><span class="check-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Em casa</span></span><span class="check-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h11l3-9H6M9 20h.01M18 20h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Comprei</span></span></div><div class="shop-list" id="shop-list"></div><p style="font-size:11px;color:var(--muted);margin-top:12px">Marque quando tiver a quantidade total necessária. Os checks são globais entre as ceias; revise-os se alterar as quantidades.</p><div class="shop-foot"><button class="primary" id="copy-btn"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg> Copiar faltantes</button><button class="secondary" id="reset-checks">Limpar checks</button></div>
 </aside></main></div>
 <nav class="mobile-nav" aria-label="Navegação"><button id="nav-menu" class="active"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg> Cardápio</button><button id="nav-shop"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 13H5L3 8Zm4 0 5-6 5 6M9 12v5m6-5v5"/></svg> Compras <b id="mobile-pending">0</b></button></nav>
-<dialog id="recipe-dialog" aria-labelledby="detail-title"></dialog><dialog id="edit-dialog" aria-labelledby="editor-title"></dialog><dialog id="settings-dialog" aria-labelledby="settings-title"><div class="utility"><button class="close" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button><h2 id="settings-title">Seus dados</h2><p>Os dados são salvos no servidor e compartilhados entre todos os aparelhos. Qualquer pessoa com o endereço do site pode editar a lista. Você também pode exportar um backup.</p><div class="action-list"><button id="export-btn">Exportar backup (.json)</button><button id="import-btn">Importar backup (.json)</button><button id="reset-all">Restaurar planejamento inicial</button></div><input id="backup-file" type="file" accept=".json,application/json" hidden></div></dialog><div class="toast" id="toast" role="status"></div>
+<dialog id="recipe-dialog" aria-labelledby="detail-title"></dialog><dialog id="edit-dialog" aria-labelledby="editor-title"></dialog><dialog id="recipe-exit-dialog" aria-labelledby="recipe-exit-title"><div class="recipe-exit-content"><h2 id="recipe-exit-title">Sair sem salvar?</h2><p>As alterações de ingredientes ou da receita serão descartadas. Os checks de preparo continuam salvos automaticamente.</p><div class="recipe-exit-actions"><button type="button" class="primary" id="recipe-exit-save">Salvar e sair</button><button type="button" class="secondary" id="recipe-exit-discard">Sair sem salvar</button><button type="button" class="secondary" id="recipe-exit-continue" autofocus>Continuar editando</button></div></div></dialog><dialog id="settings-dialog" aria-labelledby="settings-title"><div class="utility"><button class="close" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button><h2 id="settings-title">Seus dados</h2><p>Os dados são salvos no servidor e compartilhados entre todos os aparelhos. Qualquer pessoa com o endereço do site pode editar a lista. Você também pode exportar um backup.</p><div class="action-list"><button id="export-btn">Exportar backup (.json)</button><button id="import-btn">Importar backup (.json)</button><button id="reset-all">Restaurar planejamento inicial</button></div><input id="backup-file" type="file" accept=".json,application/json" hidden></div></dialog><div class="toast" id="toast" role="status"></div>
 <script>
 const I=(name,qty,unit,cat,group='Ingredientes',note='',optional=false)=>({name,qty,unit,cat,group,note,optional});
 const R=[
@@ -209,12 +218,13 @@ steps:['Com a panela fora do fogo, misture o leite condensado, o creme de leite,
 const generalIngredients=[{"name":"Mel","qty":null,"unit":"","cat":"Despensa","group":"Ingredientes","note":"","optional":false},{"name":"Cebolinha","qty":2,"unit":"maços","cat":"Hortifruti","group":"Ingredientes","note":"","optional":false},{"name":"Cebola","qty":null,"unit":"","cat":"Hortifruti","group":"Ingredientes","note":"","optional":false},{"name":"Pimentão","qty":1,"unit":"un.","cat":"Hortifruti","group":"Ingredientes","note":"","optional":false}];
 const defaultState=()=>({version:1,seasonDefaults:2,menuVersion:3,extras:[],extraIngredients:{},customRecipes:[],qty:Object.fromEntries(R.map(r=>[r.id,1])),event:Object.fromEntries(R.map(r=>[r.id,r.eventDefault||'natal'])),checks:{'Frango desfiado':{home:true,bought:false}},step:{},prepStages:{},cheese:'Gruyère',optional:true});
 let state=defaultState(),legacyPresent=false;try{const s=JSON.parse(localStorage.getItem('a-mesa-2026-v1'));if(s&&s.version===1){legacyPresent=true;state={...state,...s,qty:{...state.qty,...s.qty},event:{...state.event,...s.event}};if(s.menuVersion!==3){state.checks={...state.checks};if(!Object.hasOwn(state.checks,'Frango desfiado'))state.checks['Frango desfiado']={home:true,bought:false};state.menuVersion=3}if(s.seasonDefaults!==2){state.event={...state.event,...Object.fromEntries(R.map(r=>[r.id,r.eventDefault||'natal']))};state.seasonDefaults=2}}}catch(e){}
+function baseRecipe(id){return R.concat(state.customRecipes||[]).find(r=>r.id===id)}
 function allRecipes(){
  const custom=state.customRecipes||[];
  const hasTender=custom.some(r=>/^tender(?: |$)/.test(norm(r.title)));
- return R.filter(r=>r.id!=='tender'||!hasTender).concat(custom).sort((a,b)=>DISH_CATS.indexOf(a.category)-DISH_CATS.indexOf(b.category));
+ return R.filter(r=>r.id!=='tender'||!hasTender).concat(custom).map(r=>state.recipeDetails?.[r.id]?{...r,...state.recipeDetails[r.id]}:r).sort((a,b)=>DISH_CATS.indexOf(a.category)-DISH_CATS.indexOf(b.category));
 }
-function photoClass(r){if(r.id==='torta')return 'food-bis-branco';if(r.id==='chico')return 'food-pudim';if(r.id==='arroz-festivo')return 'food-rice';if(r.id==='tender'||/^tender(?: |$)/.test(norm(r.title)))return 'food-tender';if(r.id==='custom-my0do3nf-ks8a7wnv'&&norm(r.title).startsWith('pernil'))return 'food-pernil';return R.indexOf(r)<0?'user-photo':'food'+R.indexOf(r)}
+function photoClass(r){if(r.id==='torta')return 'food-bis-branco';if(r.id==='chico')return 'food-pudim';if(r.id==='arroz-festivo')return 'food-rice';if(r.id==='tender'||/^tender(?: |$)/.test(norm(r.title)))return 'food-tender';if(r.id==='custom-my0do3nf-ks8a7wnv'&&norm(r.title).startsWith('pernil'))return 'food-pernil';return R.findIndex(x=>x.id===r.id)<0?'user-photo':'food'+R.findIndex(x=>x.id===r.id)}
 function photoExtra(r){return photoClass(r)==='user-photo'?dishIcon:''}
 
 const SHOP_CATS=['Hortifruti','Carnes','Refrigerados','Despensa','Bebidas','Outros'];
@@ -248,7 +258,7 @@ const svg=(p)=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
 const clock=svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),ext=svg('<path d="M9 6H5v13h13v-4M13 5h6v6m0-6-9 9"/>');
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('pt-BR',{maximumFractionDigits:3});
 function amount(q,u){if(q===null)return u==='raspas'?'Raspas (qtd. não informada)':'A gosto / não informado';if(u==='g'&&q>=1000)return fmt(q/1000)+' kg';return fmt(q)+' '+u}
-function ingFor(r){return [...r.ingredients,...(state.extraIngredients?.[r.id]||[])].map(i=>r.id==='batata'&&i.name==='Gruyère'?{...i,name:state.cheese,note:'ralado'}:i).filter(i=>!i.optional||state.optional)}
+function ingFor(r,draft=null){return [...r.ingredients,...(draft?draft.extra:state.extraIngredients?.[r.id]||[])].map(i=>r.id==='batata'&&i.name==='Gruyère'?{...i,name:draft?.cheese??state.cheese,note:'ralado'}:i).filter(i=>!i.optional||(draft?.optional??state.optional))}
 const events=[['all','Todos'],['natal','Natal'],['ano','Ano novo'],['both','Ambas'],['none','A definir']];
 const eventIcons={natal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 6 10h3l-5 6h5l-3 4h12l-3-4h5l-5-6h3zM12 20v2"/></svg>',ano:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13-3 9 9-3M5 13l6 6M5 13l3-3 6 6-3 3M14 3l-1 4m7-2-3 3m4 5-4-1M10 3l1 2m10 14-2-1M16 10l1 1"/></svg>',none:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>',all:''};
 eventIcons.both=eventIcons.natal+eventIcons.ano;
@@ -292,7 +302,7 @@ function chooseOption(value){
  if(type==='event')updateEvent(key,value);
  else if(type==='shop-event'){shopEvent=value;renderShop()}
  else if(type==='status'){shopFilter=value;renderShop()}
- else if(type==='cheese'){state.cheese=value;persist();render();openRecipe('batata',true)}
+ else if(type==='cheese'){changeRecipeDraft('batata','cheese',value)}
  const next=$(id);if(next&&typeof next.focus==='function')next.focus({preventScroll:true})
 }
 function openSelect(anchor){
@@ -338,7 +348,54 @@ function drawShopSelects(){
 }
 
 
-function setQty(id,d){state.qty[id]=Math.max(0,Math.min(20,(state.qty[id]||0)+d));persist();render();if(activeRecipe)openRecipe(activeRecipe,true)}
+let recipeDraft=null;
+const recipeDetailFields=['title','short','category','desc','time','yield'];
+function recipeSnapshot(id){
+ const v={qty:state.qty[id]||0,event:state.event[id]||'none',extra:copy(state.extraIngredients?.[id]||[]),details:copy(state.recipeDetails?.[id]||{})};
+ if(id==='batata')v.cheese=state.cheese;
+ if(id==='folhado')v.optional=state.optional;
+ return v;
+}
+function ensureRecipeDraft(id){
+ const current=recipeSnapshot(id);
+ if(recipeDraft?.id!==id)recipeDraft={id,base:copy(current),value:copy(current)};
+ else if(!same(recipeDraft.base,current)){
+  recipeDraft.value=rebase(recipeDraft.base,recipeDraft.value,current);recipeDraft.base=copy(current);
+ }
+ return recipeDraft.value;
+}
+function recipeDirty(){return !!recipeDraft&&!same(recipeDraft.base,recipeDraft.value)}
+function refreshRecipeDraft(id){
+ const dialog=$('recipe-dialog'),scroll=dialog.scrollTop;
+ if(dialog.open&&activeRecipe===id){openRecipe(id,true);dialog.scrollTop=scroll}
+}
+function changeRecipeDraft(id,field,value){ensureRecipeDraft(id)[field]=value;refreshRecipeDraft(id)}
+function saveRecipeDraft(closeAfter=false){
+ if(!recipeDraft||!recipeDirty()){if(closeAfter)closeRecipeNow();return}
+ const id=recipeDraft.id;
+ if(!baseRecipe(id)){toast('Esta receita não está mais disponível.');closeRecipeNow();return}
+ // Merge only the explicitly edited fields into the latest synchronized state.
+ const current=recipeSnapshot(id),v=rebase(recipeDraft.base,recipeDraft.value,current);
+ if(!same(current.qty,v.qty))state.qty[id]=v.qty;
+ if(!same(current.event,v.event))state.event[id]=v.event;
+ if(!same(current.extra,v.extra)){state.extraIngredients??={};state.extraIngredients[id]=copy(v.extra)}
+ if(!same(current.details,v.details)){state.recipeDetails??={};if(Object.keys(v.details).length)state.recipeDetails[id]=copy(v.details);else delete state.recipeDetails[id]}
+ if(id==='batata'&&current.cheese!==v.cheese)state.cheese=v.cheese;
+ if(id==='folhado'&&current.optional!==v.optional)state.optional=v.optional;
+ const saved=recipeSnapshot(id);recipeDraft={id,base:copy(saved),value:copy(saved)};
+ persist();render();toast('Alterações aplicadas. Sincronizando…');
+ if(closeAfter)closeRecipeNow();else refreshRecipeDraft(id);
+}
+function closeRecipeNow(){const prompt=$('recipe-exit-dialog');if(prompt.open)prompt.close();recipeDraft=null;closeDropdown(false);$('recipe-dialog').close();activeRecipe=null}
+function requestRecipeClose(){
+ if(openDropdown)closeDropdown(false);
+ if(!recipeDirty()){closeRecipeNow();return}
+ const prompt=$('recipe-exit-dialog');if(!prompt.open)prompt.showModal();
+}
+function setQty(id,d){
+ if(activeRecipe===id&&$('recipe-dialog').open){const v=ensureRecipeDraft(id);changeRecipeDraft(id,'qty',Math.max(0,Math.min(20,v.qty+d)));return}
+ state.qty[id]=Math.max(0,Math.min(20,(state.qty[id]||0)+d));persist();render();
+}
 function updateEvent(id,val){state.event[id]=val;persist();render()}
 function matchesEvent(r,filter){const e=state.event[r.id];return filter==='all'||e===filter||(e==='both'&&(filter==='natal'||filter==='ano'))}
 
@@ -405,7 +462,7 @@ function renderPrepPanel(){
  list.scrollTop=scroll;
 }
 
-function renderCards(){const recipes=allRecipes(),selected=recipes.filter(r=>matchesEvent(r,menuFilter));$('recipe-count').textContent=selected.length+' de '+recipes.length+' pratos';$('event-filters').innerHTML=events.map(([k,v])=>'<button class="chip '+(menuFilter===k?'active':'')+'" data-event="'+k+'" onclick="menuFilter=\''+k+'\';renderCards()">'+(k==='all'?'':eventIcons[k])+v+'</button>').join('');$('cards').innerHTML=selected.map(r=>{const i=R.indexOf(r),q=state.qty[r.id]||0,done=preparationStatus(r).done;return '<article class="recipe '+(!q?'excluded ':'')+(done?'done':'')+'" data-event="'+state.event[r.id]+'"><button class="photo '+photoClass(r)+'" aria-label="Abrir '+esc(r.title)+'" onclick="openRecipe(\''+r.id+'\')"><span class="tag '+r.category.toLowerCase()+'">'+(done?'✓ Pronto':esc(r.category))+'</span>'+photoExtra(r)+'</button><div class="card-body"><button class="card-title" onclick="openRecipe(\''+r.id+'\')">'+esc(r.title)+'</button><div class="meta">'+clock+esc(r.time)+' · '+esc(r.yield)+(state.event[r.id]==='both'?' · por ceia':'')+'</div><div class="card-footer">'+dropdown('event-'+r.id,'Ceia de '+r.title,state.event[r.id],'event',r.id)+'<div class="quantity"><button aria-label="Diminuir '+esc(r.title)+'" onclick="setQty(\''+r.id+'\',-1)" '+(!q?'disabled':'')+'>−</button><span>'+q+'×</span><button aria-label="Aumentar '+esc(r.title)+'" onclick="setQty(\''+r.id+'\',1)" '+(q>=20?'disabled':'')+'>+</button></div></div>'+prepButton(r)+'</div></article>'}).join('')||'<div class="empty">Nenhum prato atribuído a esta ceia ainda.</div>';stagger($('cards'),menuFilter+'|'+selected.map(r=>r.id).join(','),'cards')}
+function renderCards(){const recipes=allRecipes(),selected=recipes.filter(r=>matchesEvent(r,menuFilter));$('recipe-count').textContent=selected.length+' de '+recipes.length+' pratos';$('event-filters').innerHTML=events.map(([k,v])=>'<button class="chip '+(menuFilter===k?'active':'')+'" data-event="'+k+'" onclick="menuFilter=\''+k+'\';renderCards()">'+(k==='all'?'':eventIcons[k])+v+'</button>').join('');$('cards').innerHTML=selected.map(r=>{const i=R.findIndex(x=>x.id===r.id),q=state.qty[r.id]||0,done=preparationStatus(r).done;return '<article class="recipe '+(!q?'excluded ':'')+(done?'done':'')+'" data-event="'+state.event[r.id]+'"><button class="photo '+photoClass(r)+'" aria-label="Abrir '+esc(r.title)+'" onclick="openRecipe(\''+r.id+'\')"><span class="tag '+r.category.toLowerCase()+'">'+(done?'✓ Pronto':esc(r.category))+'</span>'+photoExtra(r)+'</button><div class="card-body"><button class="card-title" onclick="openRecipe(\''+r.id+'\')">'+esc(r.title)+'</button><div class="meta">'+clock+esc(r.time)+' · '+esc(r.yield)+(state.event[r.id]==='both'?' · por ceia':'')+'</div><div class="card-footer">'+dropdown('event-'+r.id,'Ceia de '+r.title,state.event[r.id],'event',r.id)+'<div class="quantity"><button aria-label="Diminuir '+esc(r.title)+'" onclick="setQty(\''+r.id+'\',-1)" '+(!q?'disabled':'')+'>−</button><span>'+q+'×</span><button aria-label="Aumentar '+esc(r.title)+'" onclick="setQty(\''+r.id+'\',1)" '+(q>=20?'disabled':'')+'>+</button></div></div>'+prepButton(r)+'</div></article>'}).join('')||'<div class="empty">Nenhum prato atribuído a esta ceia ainda.</div>';stagger($('cards'),menuFilter+'|'+selected.map(r=>r.id).join(','),'cards')}
 function collect(event='all'){const map=Object.create(null);const entries=allRecipes().filter(r=>matchesEvent(r,event)).map(r=>({r,q:(state.qty[r.id]||0)*(state.event[r.id]==='both'&&(event==='all'||event==='both')?2:1),ingredients:ingFor(r)}));if(event!=='none')entries.push({r:{short:'Temperos gerais'},q:1,ingredients:generalIngredients});const extras=(state.extras||[]).filter(i=>event==='all'||i.event==='all'||i.event===event||(i.event==='both'&&(event==='natal'||event==='ano')));entries.push({r:{short:'Item avulso'},q:1,ingredients:extras});entries.forEach(({r,q,ingredients})=>{if(!q)return;ingredients.forEach(i=>{const a=map[i.name]??=( {name:i.name,cat:i.cat,units:{},unknown:[],recipes:new Set(),notes:new Set(),extraIds:[]});if(i.extraId&&r.short==='Item avulso')a.extraIds.push(i.extraId);a.recipes.add(r.short);if(i.qty===null){if(!a.unknown.includes(i.unit||'qtd. a definir'))a.unknown.push(i.unit||'qtd. a definir')}else a.units[i.unit]=(a.units[i.unit]||0)+i.qty*q;if(i.note)a.notes.add(i.note);if(i.optional)a.notes.add('opcional')})});return Object.values(map).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
 function total(a){const units=Object.entries(a.units).map(([u,q])=>amount(q,u));return [...units,...a.unknown.map(u=>u==='raspas'?'raspas (qtd. não informada)':u)].join(' + ')}
 function checkFor(name){return Object.hasOwn(state.checks,name)?state.checks[name]:{}}
@@ -417,10 +474,25 @@ let visible=all.filter(a=>{const s=checkFor(a.name);return normalized(a.name).in
 const cats=SHOP_CATS;$('shop-list').innerHTML=cats.map(c=>{const rows=visible.filter(a=>a.cat===c);if(!rows.length)return '';return shopGroupHeader(c,rows)+rows.map(a=>{const s=checkFor(a.name),name=esc(a.name);return '<div class="shop-row '+((s.home||s.bought)?'covered':'')+'"><div class="shop-item"><strong>'+name+'</strong><small>'+esc(total(a))+'</small><span class="breakdown">'+esc([...a.recipes].join(' · '))+(a.notes.size?' · '+esc([...a.notes].join('; ')):'')+'</span>'+a.extraIds.map((id,n)=>'<button class="mini-edit" type="button" onclick="openItemEditor(\'shop\',\''+id+'\')">Editar avulso'+(a.extraIds.length>1?' '+(n+1):'')+'</button>').join(' ')+'</div><label class="check"><input type="checkbox" aria-label="'+name+': já tenho em casa" data-name="'+name+'" data-type="home" '+(s.home?'checked':'')+'></label><label class="check buy"><input type="checkbox" aria-label="'+name+': comprado" data-name="'+name+'" data-type="bought" '+(s.bought?'checked':'')+'></label></div>'}).join('')+'</section>'}).join('')||'<div class="empty">Sem ingredientes neste filtro.</div>';
 stagger($('shop-list'),shopEvent+'|'+shopFilter+'|'+visible.map(a=>a.name).join(','),'shop');$('shop-list').querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>setCheck(el.dataset.name,el.dataset.type,el.checked)))}
 function render(){renderCards();renderShop()}
-function openRecipe(id,refresh=false){const r=allRecipes().find(x=>x.id===id);if(!r)return;activeRecipe=id;const dialog=$('recipe-dialog'),q=state.qty[id]||0,i=R.indexOf(r),m=q||1;const ingredients=ingFor(r);const groups=[...new Set(ingredients.map(x=>x.group))];const stepsDone=r.steps.filter((_,i)=>state.step[id+'-'+i]).length;const stageDraft=refresh?dialog.querySelector('#prep-stage-name')?.value||'':'';const stageFocused=refresh&&document.activeElement===dialog.querySelector('#prep-stage-name');
-dialog.innerHTML='<div class="detail-header"><div class="photo '+photoClass(r)+'" role="img" aria-label="Foto ilustrativa de '+esc(r.title)+'">'+photoExtra(r)+'</div><button class="close" aria-label="Fechar receita" onclick="document.getElementById(\'recipe-dialog\').close()">✕</button><div class="detail-title"><div class="eyebrow">'+eventDisplay(state.event[id])+' · '+r.category+' · '+esc(r.author)+'</div><h2 id="detail-title">'+esc(r.title)+'</h2><p>'+esc(r.desc)+'</p><p>'+clock+' '+esc(r.time)+' · '+esc(r.yield)+(state.event[id]==='both'?' · '+q+'× por ceia ('+2*q+'× no total)':'')+'</p>' +prepButton(r,true)+(r.steps.length?videoLink(r):'')+''+(r.site?' &nbsp; <a class="source" href="'+r.site+'" target="_blank" rel="noopener">Receita original '+ext+'</a>':'')+'</div></div><div class="detail-body"><section><div class="section-head"><h3>Ingredientes</h3><div class="quantity"><button aria-label="Diminuir receitas" onclick="setQty(\''+id+'\',-1)" '+(!q?'disabled':'')+'>−</button><span>'+q+'×</span><button aria-label="Aumentar receitas" onclick="setQty(\''+id+'\',1)" '+(q>=20?'disabled':'')+'>+</button></div></div>'+(id==='chico'?'<div class="note unverified"><strong>Receita adaptada</strong><p>Os ingredientes e passos abaixo ainda são a referência do Chico Balanceado original; as medidas e o preparo do pudim adaptado não foram confirmados.</p></div>':'')+(q===0?'<div class="note">Prato fora da lista. A ficha mostra as medidas de uma receita.</div>':'')+groups.map(g=>'<h4>'+esc(g)+'</h4>'+ingredients.filter(x=>x.group===g).map(x=>'<div class="ingredient"><b>'+esc(x.name)+(x.optional?' <small>(opcional)</small>':'')+(x.note?'<small style="display:block;color:var(--muted);font-size:10px">'+esc(x.note)+'</small>':'')+'</b><span class="ingredient-value">'+esc(amount(x.qty===null?null:x.qty*m,x.unit))+(x.extraId?'<button type="button" class="mini-edit" onclick="openItemEditor(\''+id+'\',\''+x.extraId+'\')">Editar</button>':'')+'</span></div>').join('')).join('')+'<button class="add-action ingredient-add" type="button" onclick="openItemEditor(\''+id+'\')">+ Adicionar ingrediente</button>'+(id==='batata'?'<h4>Queijo da cobertura</h4>'+dropdown('cheese-select','Queijo da cobertura',state.cheese,'cheese')+'':'')+(id==='folhado'?'<label class="step" style="margin-top:12px"><input class="step-check" type="checkbox" '+(state.optional?'checked':'')+' onchange="state.optional=this.checked;persist();render();openRecipe(\'folhado\',true)">Incluir finalização opcional nas compras</label>':'')+'</section><section><div class="section-head"><h3>'+(id==='chico'?'Preparo da referência':'Modo de preparo')+'</h3>'+(r.steps.length?'<span>'+stepsDone+'/'+r.steps.length+'</span>':'')+'</div>'+prepStageMarkup(r)+(!r.steps.length&&!r.url?'<div class="note unverified"><strong>Modo de preparo não informado</strong><p>Os ingredientes foram fornecidos pela família. Consulte quem vai preparar o prato.</p></div>':!r.steps.length?'<div class="note unverified">'+playIcon+'<strong>Siga o preparo no vídeo original</strong><p>A legenda confirma os ingredientes, mas não contém o passo a passo. Abra o vídeo para seguir as instruções da receita.</p>'+videoLink(r)+'</div>':'')+r.steps.map((s,n)=>'<label class="step"><input class="step-check" type="checkbox" '+(state.step[id+'-'+n]?'checked':'')+' data-prep-key="'+id+'-'+n+'" onchange="setPrepStep(\''+id+'\',this.dataset.prepKey,this.checked)"><p><strong>Passo '+(n+1)+'</strong>'+esc(s)+'</p></label>').join('')+(r.steps.length?'<div class="note">'+esc(r.note)+'</div>':'')+(i<0?'<button class="mini-edit recipe-remove" type="button" onclick="removeCustomRecipe(\''+id+'\')">Excluir receita</button>':'')+'</section></div><div class="detail-bottom"><small>Os ingredientes são calculados por receita. Quando marcada para ambas as ceias, a quantidade é por ceia.</small><button class="primary" onclick="document.getElementById(\'recipe-dialog\').close()">Voltar ao cardápio</button></div>';
+function openRecipe(id,refresh=false){const saved=allRecipes().find(x=>x.id===id);if(!saved)return;const dialog=$('recipe-dialog');if(dialog.open&&activeRecipe!==id&&recipeDirty()){requestRecipeClose();return}const v=ensureRecipeDraft(id),r={...baseRecipe(id),...v.details};activeRecipe=id;const q=v.qty,i=R.findIndex(x=>x.id===r.id),m=q||1;const ingredients=ingFor(r,v);const groups=[...new Set(ingredients.map(x=>x.group))];const stepsDone=r.steps.filter((_,i)=>state.step[id+'-'+i]).length;const stageDraft=refresh?dialog.querySelector('#prep-stage-name')?.value||'':'';const stageFocused=refresh&&document.activeElement===dialog.querySelector('#prep-stage-name');
+dialog.innerHTML='<div class="detail-header"><div class="photo '+photoClass(r)+'" role="img" aria-label="Foto ilustrativa de '+esc(r.title)+'">'+photoExtra(r)+'</div><button class="close" aria-label="Fechar receita" onclick="requestRecipeClose()">✕</button><div class="detail-title"><div class="eyebrow">'+eventDisplay(v.event)+' · '+r.category+' · '+esc(r.author)+'</div><h2 id="detail-title">'+esc(r.title)+'</h2><p>'+esc(r.desc)+'</p><p>'+clock+' '+esc(r.time)+' · '+esc(r.yield)+(v.event==='both'?' · '+q+'× por ceia ('+2*q+'× no total)':'')+'</p>' +'<button type="button" class="recipe-edit-core secondary" onclick="openCoreRecipeEditor(\''+id+'\')">Editar receita</button>'+prepButton(r,true)+(r.steps.length?videoLink(r):'')+''+(r.site?' &nbsp; <a class="source" href="'+r.site+'" target="_blank" rel="noopener">Receita original '+ext+'</a>':'')+'</div></div><div class="detail-body"><section><div class="section-head"><h3>Ingredientes</h3><div class="quantity"><button aria-label="Diminuir receitas" onclick="setQty(\''+id+'\',-1)" '+(!q?'disabled':'')+'>−</button><span>'+q+'×</span><button aria-label="Aumentar receitas" onclick="setQty(\''+id+'\',1)" '+(q>=20?'disabled':'')+'>+</button></div></div>'+(id==='chico'?'<div class="note unverified"><strong>Receita adaptada</strong><p>Os ingredientes e passos abaixo ainda são a referência do Chico Balanceado original; as medidas e o preparo do pudim adaptado não foram confirmados.</p></div>':'')+(q===0?'<div class="note">Prato fora da lista. A ficha mostra as medidas de uma receita.</div>':'')+groups.map(g=>'<h4>'+esc(g)+'</h4>'+ingredients.filter(x=>x.group===g).map(x=>'<div class="ingredient"><b>'+esc(x.name)+(x.optional?' <small>(opcional)</small>':'')+(x.note?'<small style="display:block;color:var(--muted);font-size:10px">'+esc(x.note)+'</small>':'')+'</b><span class="ingredient-value">'+esc(amount(x.qty===null?null:x.qty*m,x.unit))+(x.extraId?'<button type="button" class="mini-edit" onclick="openItemEditor(\''+id+'\',\''+x.extraId+'\')">Editar</button>':'')+'</span></div>').join('')).join('')+'<button class="add-action ingredient-add" type="button" onclick="openItemEditor(\''+id+'\')">+ Adicionar ingrediente</button>'+(id==='batata'?'<h4>Queijo da cobertura</h4>'+dropdown('cheese-select','Queijo da cobertura',v.cheese,'cheese')+'':'')+(id==='folhado'?'<label class="step" style="margin-top:12px"><input class="step-check" type="checkbox" '+(v.optional?'checked':'')+' onchange="changeRecipeDraft(\'folhado\',\'optional\',this.checked)">Incluir finalização opcional nas compras</label>':'')+'</section><section><div class="section-head"><h3>'+(id==='chico'?'Preparo da referência':'Modo de preparo')+'</h3>'+(r.steps.length?'<span>'+stepsDone+'/'+r.steps.length+'</span>':'')+'</div>'+prepStageMarkup(r)+(!r.steps.length&&!r.url?'<div class="note unverified"><strong>Modo de preparo não informado</strong><p>Os ingredientes foram fornecidos pela família. Consulte quem vai preparar o prato.</p></div>':!r.steps.length?'<div class="note unverified">'+playIcon+'<strong>Siga o preparo no vídeo original</strong><p>A legenda confirma os ingredientes, mas não contém o passo a passo. Abra o vídeo para seguir as instruções da receita.</p>'+videoLink(r)+'</div>':'')+r.steps.map((s,n)=>'<label class="step"><input class="step-check" type="checkbox" '+(state.step[id+'-'+n]?'checked':'')+' data-prep-key="'+id+'-'+n+'" onchange="setPrepStep(\''+id+'\',this.dataset.prepKey,this.checked)"><p><strong>Passo '+(n+1)+'</strong>'+esc(s)+'</p></label>').join('')+(r.steps.length?'<div class="note">'+esc(r.note)+'</div>':'')+(i<0?'<button class="mini-edit recipe-remove" type="button" onclick="removeCustomRecipe(\''+id+'\')">Excluir receita</button>':'')+'</section></div><div class="detail-bottom"><small>Os ingredientes são calculados por receita. Quando marcada para ambas as ceias, a quantidade é por ceia.</small><button class="secondary" type="button" onclick="requestRecipeClose()">Voltar ao cardápio</button></div><div class="recipe-savebar" data-dirty="'+recipeDirty()+'"><span class="recipe-save-label" role="status">'+(recipeDirty()?'Alterações não salvas':'Progresso salvo automaticamente')+'</span><button class="primary" type="button" onclick="saveRecipeDraft()" '+(recipeDirty()?'':'disabled')+'>Salvar alterações</button></div>';
 if(!dialog.open)dialog.showModal();if(stageDraft&&$('prep-stage-name'))$('prep-stage-name').value=stageDraft;if(stageFocused)$('prep-stage-name')?.focus({preventScroll:true})}
-$('recipe-dialog').addEventListener('close',()=>{closeDropdown(false);activeRecipe=null});
+// Every dismissal path shares the same guard. A drag starting inside is not a backdrop click.
+function dismissOnBackdrop(dialog,onDismiss){
+ let startedOutside=false;
+ const outside=e=>{const b=dialog.getBoundingClientRect();return e.target===dialog&&(e.clientX<b.left||e.clientX>=b.right||e.clientY<b.top||e.clientY>=b.bottom)};
+ dialog.addEventListener('pointerdown',e=>{startedOutside=outside(e)});
+ dialog.addEventListener('pointercancel',()=>{startedOutside=false});
+ dialog.addEventListener('click',e=>{const close=startedOutside&&outside(e);startedOutside=false;if(close)onDismiss()});
+}
+const recipeDialog=$('recipe-dialog'),exitDialog=$('recipe-exit-dialog');
+dismissOnBackdrop(recipeDialog,requestRecipeClose);
+recipeDialog.addEventListener('cancel',e=>{e.preventDefault();requestRecipeClose()});
+recipeDialog.addEventListener('close',()=>{if(!recipeDialog.open){closeDropdown(false);recipeDraft=null;activeRecipe=null}});
+$('recipe-exit-continue').onclick=()=>exitDialog.close();
+$('recipe-exit-discard').onclick=closeRecipeNow;
+$('recipe-exit-save').onclick=()=>saveRecipeDraft(true);
+
 $('search').addEventListener('input',e=>{query=e.target.value;renderShop()});
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 async function copyText(text){try{await navigator.clipboard.writeText(text)}catch{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw Error('copy')}}
@@ -438,6 +510,7 @@ let lastCardKey='',lastShopKey='';
 function stagger(container,key,which){if(which==='cards'){if(lastCardKey===key)return;lastCardKey=key}else{if(lastShopKey===key)return;lastShopKey=key}container.querySelectorAll(which==='cards'?'.recipe':'.shop-row,.shop-cat').forEach((el,i)=>{el.classList.add('reveal-item');el.style.setProperty('--stagger',Math.min(i,12)*30+'ms')})}
 const dishIcon=svg('<path d="M5 12h14M8 12v8m8-8v8M5 12a7 7 0 0 1 14 0M12 3v2M3 20h18"/>');
 function validExtensions(s){
+ if(s.recipeDetails!==undefined&&(!s.recipeDetails||typeof s.recipeDetails!=='object'||Array.isArray(s.recipeDetails)||!Object.entries(s.recipeDetails).every(([id,d])=>safeId(id)&&d&&typeof d==='object'&&!Array.isArray(d)&&Object.entries(d).every(([k,v])=>recipeDetailFields.includes(k)&&typeof v==='string'&&(k==='category'?DISH_CATS.includes(v):k==='title'||k==='short'?validName(v):k==='desc'?v.length<=1000:v.length>0&&v.length<=100)))))return false;
  if(s.prepStages!==undefined&&(!s.prepStages||typeof s.prepStages!=='object'||Array.isArray(s.prepStages)||!Object.entries(s.prepStages).every(([id,stages])=>safeId(id)&&stages&&typeof stages==='object'&&!Array.isArray(stages)&&Object.entries(stages).every(([key,label])=>safeId(key)&&typeof label==='string'&&label.trim()&&label.length<=80))))return false;
  const item=i=>i&&validName(i.name)&&safeId(i.extraId)&&(i.qty===null||Number.isFinite(i.qty)&&i.qty>0&&i.qty<=1e9)&&typeof i.unit==='string'&&i.unit.length<=40&&SHOP_CATS.includes(i.cat)&&typeof i.group==='string'&&typeof i.note==='string';
  if(s.extras!==undefined&&(!Array.isArray(s.extras)||!s.extras.every(i=>item(i)&&events.some(x=>x[0]===i.event))))return false;
@@ -446,9 +519,17 @@ function validExtensions(s){
  return true;
 }
 function fieldChoices(name,options,selected,event=false){return '<div class="radio-chips">'+options.map(([k,v])=>'<label><input type="radio" name="'+name+'" value="'+esc(k)+'" '+(k===selected?'checked':'')+'><span>'+(event?eventDisplay(k,v):esc(v))+'</span></label>').join('')+'</div>'}
-function editorShow(title,description,fields,submit,remove){
- const d=$('edit-dialog');d.innerHTML='<div class="editor"><button class="close" type="button" aria-label="Fechar edição" id="editor-close">✕</button><h2 id="editor-title">'+esc(title)+'</h2><p>'+esc(description)+'</p><form id="editor-form">'+fields+'<p class="form-error" id="editor-error" role="alert" hidden></p><div class="form-actions">'+(remove?'<button class="secondary danger" type="button" id="editor-remove">Remover</button>':'')+'<button class="secondary" type="button" id="editor-cancel">Cancelar</button><button class="primary" type="submit">Salvar</button></div></form></div>';
- const close=()=>d.close();$('editor-close').onclick=close;$('editor-cancel').onclick=close;
+let editorChanged=()=>false;
+function dismissEditor(){if(editorChanged()&&!confirm('Descartar as alterações ainda não aplicadas à ficha?'))return;$('edit-dialog').close()}
+dismissOnBackdrop($('edit-dialog'),dismissEditor);
+$('edit-dialog').addEventListener('cancel',e=>{e.preventDefault();dismissEditor()});
+$('edit-dialog').addEventListener('close',()=>{if(!$('edit-dialog').open)editorChanged=()=>false});
+function editorShow(title,description,fields,submit,remove,guard=false){
+ const d=$('edit-dialog');d.innerHTML='<div class="editor"><button class="close" type="button" aria-label="Fechar edição" id="editor-close">✕</button><h2 id="editor-title">'+esc(title)+'</h2><p>'+esc(description)+'</p><form id="editor-form">'+fields+'<p class="form-error" id="editor-error" role="alert" hidden></p><div class="form-actions">'+(remove?'<button class="secondary danger" type="button" id="editor-remove">Remover</button>':'')+'<button class="secondary" type="button" id="editor-cancel">Cancelar</button><button class="primary" type="submit">'+(guard?'Aplicar à ficha':'Salvar')+'</button></div></form></div>';
+ const form=$('editor-form');
+ const snapshot=()=>JSON.stringify(Array.from(new FormData(form).entries()));
+ const initial=guard?snapshot():null;editorChanged=()=>guard&&snapshot()!==initial;
+ $('editor-close').onclick=dismissEditor;$('editor-cancel').onclick=dismissEditor;
  if(remove)$('editor-remove').onclick=remove;
  $('editor-form').onsubmit=e=>{e.preventDefault();submit(new FormData(e.currentTarget))};
  if(!d.open)d.showModal()
@@ -456,22 +537,38 @@ function editorShow(title,description,fields,submit,remove){
 function editorError(msg){const el=$('editor-error');el.hidden=false;el.textContent=msg}
 function refreshAfterEdit(id){persist();render();if(id&&$('recipe-dialog').open)openRecipe(id,true)}
 function openItemEditor(target,extraId=''){
- const shop=target==='shop',list=shop?state.extras:(state.extraIngredients[target]||[]),old=list.find(i=>i.extraId===extraId);
+ const shop=target==='shop',list=shop?state.extras:ensureRecipeDraft(target).extra,old=list.find(i=>i.extraId===extraId);
  const event=old?.event||(shopEvent==='both'?'both':shopEvent==='none'?'all':shopEvent);
  const fields='<label class="field">Ingrediente<input id="item-name" name="name" placeholder="Ex.: Azeitona" autocomplete="off" maxlength="100" required value="'+esc(old?.name||'')+'"></label><div id="ingredient-suggestions" class="suggestions"></div><div class="two-field"><label class="field">Quantidade <span class="help">Opcional</span><input name="qty" inputmode="decimal" placeholder="A definir" value="'+esc(old?.qty??'')+'"></label><label class="field">Unidade<input name="unit" placeholder="Ex.: g, un., pacotes" maxlength="40" value="'+esc(old?.unit||'')+'"></label></div><fieldset><legend>Categoria</legend>'+fieldChoices('cat',SHOP_CATS.map(x=>[x,x]),old?.cat||'Despensa')+'</fieldset>'+(shop?'<fieldset><legend>Para qual ceia?</legend>'+fieldChoices('event',[['all','Geral'],...events.slice(1)],event,true)+'</fieldset>':'')+'<label class="field">Observação <span class="help">Opcional</span><input name="note" maxlength="140" placeholder="Ex.: sem caroço" value="'+esc(old?.note||'')+'"></label>';
- editorShow(old?'Editar ingrediente':shop?'Adicionar item':'Adicionar ingrediente',shop?'Inclua um item avulso. Se já existir na lista, a quantidade será somada.':'Adicione a quantidade para uma receita. A lista de compras será recalculada.',fields,form=>{
-  const name=String(form.get('name')||'').trim();if(!validName(name))return editorError('Digite um nome válido.');
+ editorShow(old?'Editar ingrediente':shop?'Adicionar item':'Adicionar ingrediente',shop?'Inclua um item avulso. Se já existir na lista, a quantidade será somada.':'Adicione a quantidade para uma receita e salve a ficha para atualizar a lista de compras.',fields,form=>{
+  if(!shop&&old&&!editorChanged()){$('edit-dialog').close();return}const name=String(form.get('name')||'').trim();if(!validName(name))return editorError('Digite um nome válido.');
   let raw=String(form.get('qty')||'').trim().replace(',','.');let qty=raw===''?null:Number(raw);if(qty!==null&&(!Number.isFinite(qty)||qty<=0||qty>1e6))return editorError('Informe uma quantidade positiva ou deixe em branco.');
   let [q,unit]=normalizeUnit(qty,String(form.get('unit')||''));const c=canonical(name,String(form.get('cat')||'Despensa'));
-  const item={...I(c.name,q,q===null&&!form.get('unit')?'':unit,c.cat,'Ingredientes adicionados',String(form.get('note')||'').trim()),extraId:old?.extraId||makeId()};if(shop)item.event=String(form.get('event')||'all');
+  const item={...I(c.name,q,q===null&&!form.get('unit')?'':unit,c.cat,old?.group||'Ingredientes adicionados',String(form.get('note')||'').trim(),old?.optional||false),extraId:old?.extraId||makeId()};if(shop)item.event=String(form.get('event')||'all');
   if(old)list.splice(list.findIndex(i=>i.extraId===old.extraId),1,item);else list.push(item);
-  if(!shop)state.extraIngredients[target]=list;
+  if(!shop)recipeDraft.value.extra=list;
   $('edit-dialog').close();if(shop){query='';$('search').value='';shopFilter='all';if(!['all',item.event].includes(shopEvent)&&item.event!=='all'&&!(item.event==='both'&&['natal','ano'].includes(shopEvent)))shopEvent='all'}
-  refreshAfterEdit(shop?null:target);toast(old?'Ingrediente atualizado.':'Ingrediente adicionado.');
- },old?()=>{if(!confirm('Remover este ingrediente adicionado?'))return;list.splice(list.findIndex(i=>i.extraId===old.extraId),1);$('edit-dialog').close();refreshAfterEdit(shop?null:target);toast('Ingrediente removido.')}:null);
+  if(shop){refreshAfterEdit(null);toast(old?'Ingrediente atualizado.':'Ingrediente adicionado.')}else refreshRecipeDraft(target);
+ },old?()=>{if(!confirm('Remover este ingrediente adicionado?'))return;list.splice(list.findIndex(i=>i.extraId===old.extraId),1);$('edit-dialog').close();if(shop){refreshAfterEdit(null);toast('Ingrediente removido.')}else refreshRecipeDraft(target)}:null,!shop);
  const inp=$('item-name'),suggest=$('ingredient-suggestions');
  const draw=()=>{const term=normName(inp.value);if(!term){suggest.innerHTML='';return}const items=knownIngredients().filter(i=>normName(i.name).includes(term)).slice(0,5);suggest.innerHTML=items.map(i=>'<button type="button" data-suggestion="'+esc(i.name)+'">'+esc(i.name)+'</button>').join('');suggest.querySelectorAll('button').forEach(b=>b.onclick=()=>{const match=knownIngredients().find(i=>i.name===b.dataset.suggestion);inp.value=match.name;const choice=$('editor-form').querySelector('input[name="cat"][value="'+match.cat+'"]');if(choice)choice.checked=true;suggest.innerHTML=''})};
  inp.oninput=draw;
+}
+function openCoreRecipeEditor(id){
+ const v=ensureRecipeDraft(id),original=baseRecipe(id);if(!original)return;
+ const r={...original,...v.details};
+ const textField=(name,label,max)=>'<label class="field">'+label+'<input name="'+name+'" required maxlength="'+max+'" value="'+esc(r[name])+'"></label>';
+ const fields=textField('title','Nome da receita',100)+'<fieldset><legend>Ceia</legend>'+fieldChoices('event',events.slice(1),v.event,true)+'</fieldset><fieldset><legend>Categoria</legend>'+fieldChoices('category',DISH_CATS.map(x=>[x,x]),r.category)+'</fieldset><label class="field">Descrição<textarea name="desc" maxlength="1000">'+esc(r.desc)+'</textarea></label><div class="two-field">'+textField('time','Tempo',100)+textField('yield','Rendimento',100)+'</div>';
+ editorShow('Editar receita','As alterações serão aplicadas à ficha. Salve a receita para sincronizá-las.',fields,form=>{
+  if(!editorChanged()){$('edit-dialog').close();return}
+  const title=String(form.get('title')||'').trim(),category=String(form.get('category')||''),event=String(form.get('event')||'');
+  if(!validName(title)||!DISH_CATS.includes(category)||!events.slice(1).some(e=>e[0]===event))return editorError('Confira o nome, a ceia e a categoria.');
+  const next={title,short:title===original.title?original.short:title,category,desc:String(form.get('desc')||'').trim(),time:String(form.get('time')||'').trim(),yield:String(form.get('yield')||'').trim()};
+  if(!next.time||!next.yield||next.time.length>100||next.yield.length>100||next.desc.length>1000)return editorError('Confira os campos da receita.');
+  const current=ensureRecipeDraft(id);
+  for(const key of recipeDetailFields){if(next[key]===original[key])delete current.details[key];else current.details[key]=next[key]}
+  current.event=event;$('edit-dialog').close();refreshRecipeDraft(id);
+ },null,true);
 }
 function openNewRecipe(){
  const event=menuFilter==='all'?'none':menuFilter;
@@ -483,7 +580,7 @@ function openNewRecipe(){
   $('edit-dialog').close();menuFilter='all';refreshAfterEdit(null);openRecipe(id);toast('Receita criada. Adicione os ingredientes.');
  });
 }
-function removeCustomRecipe(id){if(!confirm('Excluir esta receita e seus ingredientes adicionados?'))return;state.customRecipes=state.customRecipes.filter(r=>r.id!==id);delete state.qty[id];delete state.event[id];delete state.extraIngredients[id];if(state.prepStages)delete state.prepStages[id];for(const key of Object.keys(state.step))if(key.startsWith(id+'-'))delete state.step[key];$('recipe-dialog').close();activeRecipe=null;refreshAfterEdit(null);toast('Receita excluída.')}
+function removeCustomRecipe(id){if(!confirm('Excluir esta receita e seus ingredientes adicionados?'))return;state.customRecipes=state.customRecipes.filter(r=>r.id!==id);delete state.qty[id];delete state.event[id];delete state.extraIngredients[id];if(state.recipeDetails)delete state.recipeDetails[id];if(state.prepStages)delete state.prepStages[id];for(const key of Object.keys(state.step))if(key.startsWith(id+'-'))delete state.step[key];closeRecipeNow();refreshAfterEdit(null);toast('Receita excluída.')}
 $('new-recipe-btn').onclick=openNewRecipe;
 $('new-item-btn').onclick=()=>openItemEditor('shop');
 
@@ -581,7 +678,7 @@ function renderSynced(){
  const list=$('shop-list'),scroll=list.scrollTop;
  if($('edit-dialog').open||openDropdown)return;
  render();list.scrollTop=scroll;
- if(activeRecipe){if(allRecipes().some(r=>r.id===activeRecipe))openRecipe(activeRecipe,true);else $('recipe-dialog').close()}
+ if(activeRecipe){if(allRecipes().some(r=>r.id===activeRecipe))openRecipe(activeRecipe,true);else {closeRecipeNow();toast('A receita foi removida em outro aparelho.')}}
 }
 function rememberServer(data){revision=Number(data.revision);serverState=verifiedState(data.planner)}
 function scheduleSync(delay=200){clearTimeout(timer);timer=setTimeout(syncNow,delay)}
@@ -653,7 +750,7 @@ function launchSync(){
  setInterval(()=>{if(!document.hidden){if(syncReady)syncNow();else startSync()}},4000);
  window.addEventListener('focus',()=>syncReady?syncNow():startSync());
  window.addEventListener('online',()=>syncReady?syncNow():startSync());
- window.addEventListener('beforeunload',e=>{if(pending){e.preventDefault();e.returnValue=''}});
+ window.addEventListener('beforeunload',e=>{if(pending||recipeDirty()||($('edit-dialog').open&&editorChanged())){e.preventDefault();e.returnValue=''}});
 }
 
 render();launchSync();
